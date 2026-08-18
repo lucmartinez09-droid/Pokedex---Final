@@ -1,0 +1,75 @@
+# ⚔️ Pokédex Competitiva
+
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/pt-BR/docs/Web/HTML)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/pt-BR/docs/Web/CSS)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript)
+[![Bootstrap](https://img.shields.io/badge/Bootstrap-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
+[![PokeAPI](https://img.shields.io/badge/API-PokeAPI-FFCB05?style=for-the-badge&logo=pokemon)](https://pokeapi.co/)
+
+> Uma aplicação web focada no cenário competitivo de Pokémon, desenvolvida com **JavaScript Vanilla (ES6+)**, HTML e CSS. O projeto consome a PokeAPI para fornecer análise detalhada de tipos, fraquezas, resistências, moveset sugerido e um construtor de equipes com persistência de dados.
+
+🔗 **Demo ao Vivo:** [Inserir link do GitHub Pages ou Netlify aqui, ex: https://lucmartinez09-droid.github.io/Pokedex-Competitiva]
+
+---
+
+## 📋 Índice
+
+- [Sobre o Projeto](#-sobre-o-projeto)
+- [Funcionalidades Principais](#-funcionalidades-principais)
+- [Tecnologias Utilizadas](#-tecnologias-utilizadas)
+- [Decisões Técnicas e Arquitetura](#-decisões-técnicas-e-arquitetura)
+- [Como Executar o Projeto](#-como-executar-o-projeto)
+- [Próximos Passos](#-próximos-passos)
+- [Autor](#-autor)
+
+---
+
+## 📖 Sobre o Projeto
+
+A **Pokédex Competitiva** foi desenvolvida para ir além de uma simples lista de Pokémon. O objetivo foi criar uma ferramenta útil para jogadores que desejam montar equipes estratégicas, permitindo a visualização instantânea de sinergias de tipo (fraquezas e resistências), estatísticas base e sugestões de ataques, tudo isso com uma interface responsiva e moderna.
+
+O projeto foi uma excelente oportunidade para aplicar conceitos avançados de JavaScript puro, como manipulação assíncrona de dados, lógica de negócios customizada (tabela de tipos) e gerenciamento de estado local.
+
+---
+
+## ✨ Funcionalidades Principais
+
+- 🔍 **Busca Inteligente com Autocomplete:** Campo de pesquisa com *debounce* que sugere Pokémon em tempo real enquanto o usuário digita.
+- 🛡️ **Análise de Tipos Dinâmica:** Algoritmo customizado que calcula fraquezas, resistências e imunidades, considerando a combinação de até dois tipos (ex: Água/Terra).
+- ⚔️ **Sugestão de Moveset:** Exibe os 3 melhores ataques competitivos baseados no tipo principal do Pokémon.
+- 📊 **Visualização de Stats:** Barras de progresso animadas mostrando HP, Ataque, Defesa, etc.
+- 🎒 **Construtor de Equipes (Team Builder):** Permite adicionar até 5 Pokémon à sua equipe, com salvamento automático no `localStorage` do navegador (os dados não se perdem ao atualizar a página).
+- 🏆 **Equipes Sugeridas:** Carrossel com composições de times competitivos pré-definidos (ex: "Equipe Dragão", "Equipe Steel") para inspirar o usuário.
+- 📱 **Design Responsivo:** Layout adaptável construído com Bootstrap 5, funcionando perfeitamente em mobile e desktop.
+
+---
+
+## 🛠️ Tecnologias Utilizadas
+
+- **HTML5:** Estrutura semântica e acessível.
+- **CSS3:** Estilização customizada, animações de hover, barras de progresso e tema escuro (Dark Mode).
+- **JavaScript (ES6+):** Lógica da aplicação, manipulação do DOM, `async/await`, `Promise.all`, arrow functions, destructuring e template literals.
+- **Bootstrap 5:** Sistema de grid responsivo, componentes de UI (Modais, Carrossel, Toasts, Badges).
+- **PokeAPI:** Fonte de dados externa para informações de Pokémon, tipos e estatísticas.
+- **Web Storage API:** Uso do `localStorage` para persistir a equipe do usuário.
+
+---
+
+## 🏗️ Decisões Técnicas e Arquitetura
+
+Para garantir performance e um código limpo, algumas decisões estratégicas foram tomadas:
+
+1. **Performance com `Promise.all`:** 
+   Ao carregar os Pokémon em lote ou buscar detalhes das sugestões de busca, utilizei `Promise.all`. Isso permite que as requisições à API ocorram de forma concorrente, reduzindo drasticamente o tempo de carregamento da tela em comparação com requisições em sequência (`for` loops com `await`).
+
+2. **Lógica de Tipos Customizada (`typeChart`):**
+   Em vez de depender de dados brutos da API para fraquezas, criei um objeto `typeChart` local. Isso permite um controle preciso sobre o cálculo de efetividade de tipos, lidando corretamente com casos complexos como **imunidades** (ex: Terra imune a Elétrico) e **cancelamento de fraquezas** em Pokémon de tipo duplo.
+
+3. **Debounce na Busca:**
+   Para evitar sobrecarregar a API com uma requisição a cada tecla digitada, implementei um *debounce* de 300ms no evento de `input` da barra de pesquisa.
+
+4. **Persistência de Estado:**
+   O array da equipe (`team`) é sincronizado com o `localStorage`. Sempre que um Pokémon é adicionado ou removido, o estado é atualizado e salvo, garantindo uma experiência de usuário contínua.
+
+5. **Delegação de Eventos:**
+   Os botões de "Adicionar à Equipe" nos cards gerados dinamicamente utilizam delegação de eventos no `document`, uma prática mais eficiente do que anexar *event listeners* individuais a cada novo elemento do DOM.
